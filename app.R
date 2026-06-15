@@ -11,7 +11,9 @@ library(DT)
 library(TuktuTools)
 
 if (!requireNamespace("taigatools", quietly = TRUE))
-  remotes::install_github("chlobeau/taigatools")
+  install.packages("taigatools", 
+                   repos = c("https://chlobeau.r-universe.dev", 
+                             "https://cloud.r-project.org"))
 
 library(taigatools)
 

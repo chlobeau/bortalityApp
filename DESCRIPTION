@@ -1,0 +1,17 @@
+Package: bortalityApp
+Title: Boreal Caribou Vital Rates Dashboard
+Version: 0.1.0
+Imports:
+    shiny,
+    sf,
+    plyr,
+    dplyr,
+    lubridate,
+    survival,
+    ggplot2,
+    DT,
+    remotes
+Remotes:
+    ocouriot/TuktuTools
+
+    
