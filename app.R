@@ -8,7 +8,6 @@ library(dplyr)
 library(lubridate)
 library(survival)
 library(DT)
-library(TuktuTools)
 
 if (!requireNamespace("taigatools", quietly = TRUE))
   install.packages("taigatools", 
@@ -16,6 +15,14 @@ if (!requireNamespace("taigatools", quietly = TRUE))
                              "https://cloud.r-project.org"))
 
 library(taigatools)
+
+# TuktuTools was being difficult to download from GitHub - this is the only
+# function we need:
+addBioYear <- function(df, bioStart){
+  df$bioYear = ifelse(leap_year(df$Time) == FALSE & (yday(df$Time) < bioStart), year(df$Time) -1, 
+                      ifelse(leap_year(df$Time) & (yday(df$Time) < bioStart+1), year(df$Time) -1, year(df$Time)))
+  return(df)
+}
 
 # UI ----
 
@@ -737,14 +744,14 @@ server <- function(input, output, session) {
          lwd = 2.5)
     plot(st_geometry(bundled$nwt_lakes), 
          col = "white", 
-         border = alpha("grey", 0.5), 
+         border = adjustcolor("grey", alpha.f = 0.5), 
          add = TRUE)
     plot(st_geometry(bundled$provinces), 
          border = "grey", 
          lty = 3, add = TRUE)
     points(comp_coords[, 1], comp_coords[, 2],
            pch = 19, cex = 0.8,
-           col = alpha(comp_joined$cols, 0.7))
+           col = adjustcolor(comp_joined$cols, alpha.f = 0.7))
     
     legend("bottomleft",
            legend = areas,

@@ -9,9 +9,4 @@ Imports:
     lubridate,
     survival,
     ggplot2,
-    DT,
-    remotes
-Remotes:
-    ocouriot/TuktuTools
-
-    
+    DT

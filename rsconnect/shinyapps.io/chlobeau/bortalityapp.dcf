@@ -1,0 +1,10 @@
+name: bortalityapp
+title:
+username: chlobeau
+account: chlobeau
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 17463015
+bundleId: 12168204
+url: https://chlobeau.shinyapps.io/bortalityapp/
+version: 1
